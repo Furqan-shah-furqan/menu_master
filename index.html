@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="MenuMaster — local-first table booking, menu ordering and restaurant order management." name="description"/>
+<meta content="#c90f2f" name="theme-color"/>
+<title>MenuMaster — Compact Apple Red Dining</title>
+<link href="assets/images/logo.svg" rel="icon" type="image/svg+xml"/>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="css/apple-redesign.css" rel="stylesheet"/>
+</head>
+<body>
+
+<header class="site-header line-sidebar-shell" id="siteHeader">
+<button aria-controls="mainNav" aria-expanded="true" aria-label="Close side menu" class="sidebar-toggle" id="mobileMenuBtn" type="button">
+<span></span><span></span><span></span>
+</button>
+<nav aria-label="Main navigation" class="main-nav line-sidebar open" id="mainNav">
+<button aria-label="Open MenuMaster home" class="sidebar-brand route-link" data-route="home">
+<span>赤</span><small>MenuMaster</small>
+</button>
+<div class="line-sidebar__list">
+<button aria-label="Home" class="line-sidebar__item nav-link active" data-route="home"><span class="line-sidebar__marker"></span><span class="line-sidebar__label"><span class="line-sidebar__index">01</span><span class="line-sidebar__text">Home</span></span></button>
+<button aria-label="Menu" class="line-sidebar__item nav-link" data-route="home" data-scroll-target="menuSection"><span class="line-sidebar__marker"></span><span class="line-sidebar__label"><span class="line-sidebar__index">02</span><span class="line-sidebar__text">Menu</span></span></button>
+<button aria-label="Orders" class="line-sidebar__item nav-link" data-route="orders"><span class="line-sidebar__marker"></span><span class="line-sidebar__label"><span class="line-sidebar__index">03</span><span class="line-sidebar__text">Orders <b class="nav-count" id="ordersNavCount">0</b></span></span></button>
+<button aria-label="Our story" class="line-sidebar__item nav-link" data-route="about"><span class="line-sidebar__marker"></span><span class="line-sidebar__label"><span class="line-sidebar__index">04</span><span class="line-sidebar__text">Story</span></span></button>
+<button aria-label="Search the menu" class="line-sidebar__item" id="searchFocusBtn" type="button"><span class="line-sidebar__marker"></span><span class="line-sidebar__label"><span class="line-sidebar__index">05</span><span class="line-sidebar__text">Search</span></span></button>
+<button aria-label="Open admin dashboard" class="line-sidebar__item" id="openAdminBtn" type="button"><span class="line-sidebar__marker"></span><span class="line-sidebar__label"><span class="line-sidebar__index">06</span><span class="line-sidebar__text">Admin</span></span></button>
+<button aria-label="Open current order" class="line-sidebar__item sidebar-cart" id="openDraftBtn" type="button"><span class="line-sidebar__marker"></span><span class="line-sidebar__label"><span class="line-sidebar__index">07</span><span class="line-sidebar__text">Order <b id="draftCount">0</b></span></span></button>
+</div>
+</nav>
+</header>
+<main id="appMain">
+<section class="view active" data-view="home" id="homeView">
+
+<section class="apple-hero shell" aria-label="Featured dining experience">
+  <div class="hero-copy-card reveal">
+    <div class="hero-copy-topline"><span class="apple-eyebrow">Table-first dining</span><span class="live-dot">Fresh kitchen</span></div>
+    <h1>Book the table.<br/><em>Choose the moment.</em></h1>
+    <p id="profileTagline">Reserve the moment. We prepare the meal.</p>
+    <div class="hero-actions-apple">
+      <button class="apple-primary" id="heroMenuBtn">Explore menu <img src="assets/icons/3d-arrow.svg" alt=""/></button>
+      <button class="apple-secondary" id="heroBookBtn"><img src="assets/icons/3d-calendar.svg" alt=""/> Book a table</button>
+    </div>
+    <div class="hero-process-row" aria-label="Ordering process">
+      <div><img src="assets/icons/3d-calendar.svg" alt=""/><span><strong>Reserve</strong><small>Date &amp; time</small></span></div>
+      <div><img src="assets/icons/3d-bag.svg" alt=""/><span><strong>Order</strong><small>Build your meal</small></span></div>
+      <div><img src="assets/icons/3d-clock.svg" alt=""/><span><strong>Track</strong><small>Live countdown</small></span></div>
+    </div>
+  </div>
+
+  <section aria-label="Featured food carousel" class="apple-food-carousel reveal" id="heroCarousel">
+    <div class="carousel-viewport apple-carousel-viewport">
+      <article class="carousel-slide active" data-carousel-index="0" data-hero-item="salmon-sashimi-rice-bowl">
+        <div class="slide-orbit orbit-one"></div>
+        <img alt="Salmon sashimi rice bowl" class="carousel-food-image" src="assets/images/menu/salmon-sashimi-rice-bowl.webp"/>
+        <div class="carousel-caption apple-caption"><span>Chef selection</span><h2>Salmon Rice Bowl</h2><p>Clean, fresh and made for your reserved table.</p><button data-open-item="salmon-sashimi-rice-bowl">View dish</button></div>
+      </article>
+      <article class="carousel-slide" data-carousel-index="1" data-hero-item="triple-smash-burger">
+        <div class="slide-orbit orbit-two"></div>
+        <img alt="Triple smash burger" class="carousel-food-image" src="assets/images/menu/triple-smash-burger.webp"/>
+        <div class="carousel-caption apple-caption"><span>Most ordered</span><h2>Triple Smash</h2><p>Three crisp-edged patties with cheddar and pickles.</p><button data-open-item="triple-smash-burger">View dish</button></div>
+      </article>
+      <article class="carousel-slide" data-carousel-index="2" data-hero-item="spicy-tonkotsu-ramen">
+        <div class="slide-orbit orbit-three"></div>
+        <img alt="Spicy tonkotsu ramen" class="carousel-food-image" src="assets/images/menu/spicy-tonkotsu-ramen.webp"/>
+        <div class="carousel-caption apple-caption"><span>Warm &amp; bold</span><h2>Spicy Ramen</h2><p>Slow broth, springy noodles and a clean chilli finish.</p><button data-open-item="spicy-tonkotsu-ramen">View dish</button></div>
+      </article>
+      <article class="carousel-slide" data-carousel-index="3" data-hero-item="chicken-biryani">
+        <div class="slide-orbit orbit-four"></div>
+        <img alt="Chicken biryani" class="carousel-food-image" src="assets/images/menu/chicken-biryani.webp"/>
+        <div class="carousel-caption apple-caption"><span>Table classic</span><h2>Chicken Biryani</h2><p>Fragrant basmati rice layered with spiced chicken.</p><button data-open-item="chicken-biryani">View dish</button></div>
+      </article>
+      <article class="carousel-slide" data-carousel-index="4" data-hero-item="seekh-kebab-platter">
+        <div class="slide-orbit orbit-five"></div>
+        <img alt="Seekh kebab platter" class="carousel-food-image" src="assets/images/menu/seekh-kebab-platter.webp"/>
+        <div class="carousel-caption apple-caption"><span>From the grill</span><h2>Seekh Kebab</h2><p>Charred, aromatic and finished with bright green chutney.</p><button data-open-item="seekh-kebab-platter">View dish</button></div>
+      </article>
+    </div>
+    <div class="apple-carousel-controls">
+      <button aria-label="Previous featured dish" class="carousel-arrow carousel-prev" type="button">←</button>
+      <div aria-label="Choose carousel slide" class="carousel-indicators" role="tablist">
+        <button aria-label="Go to slide 1" class="carousel-indicator active" data-carousel-dot="0"></button>
+        <button aria-label="Go to slide 2" class="carousel-indicator" data-carousel-dot="1"></button>
+        <button aria-label="Go to slide 3" class="carousel-indicator" data-carousel-dot="2"></button>
+        <button aria-label="Go to slide 4" class="carousel-indicator" data-carousel-dot="3"></button>
+        <button aria-label="Go to slide 5" class="carousel-indicator" data-carousel-dot="4"></button>
+      </div>
+      <button aria-label="Next featured dish" class="carousel-arrow carousel-next" type="button">→</button>
+    </div>
+  </section>
+</section>
+
+<section class="experience-strip shell reveal" aria-label="MenuMaster advantages">
+  <article><div class="strip-icon"><img src="assets/icons/3d-star.svg" alt=""/></div><div><strong>Curated menu</strong><span>Every dish has clear details.</span></div></article>
+  <article><div class="strip-icon"><img src="assets/icons/3d-clock.svg" alt=""/></div><div><strong>Exact timing</strong><span>Your serving clock stays live.</span></div></article>
+  <article><div class="strip-icon"><img src="assets/icons/3d-users.svg" alt=""/></div><div><strong>Built for tables</strong><span>Reserve first, then order calmly.</span></div></article>
+</section>
+
+<section class="menu-section shell" id="menuSection">
+<div class="section-head reveal"><div><span class="kicker">Curated for your table</span><h2>A clean menu with room to breathe.</h2></div><p>Open any dish to see its full page, ingredients and nutrition. Booking is only required when you add it to an order.</p></div>
+<div class="menu-controls reveal">
+<div class="category-pills" id="categoryPills"></div>
+<label class="menu-search">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="m21 21-4.5-4.5m2-5.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"></path></svg>
+<input autocomplete="off" id="menuSearch" placeholder="Search food or ingredients" type="search"/>
+</label>
+</div>
+<div class="menu-grid" id="menuGrid"></div>
+<div class="empty-state hidden" id="menuEmpty">
+<span>⌕</span><h3>No dishes found</h3><p>Try a different search or category.</p>
+</div>
+</section>
+
+</section>
+<section class="view" data-view="detail" id="detailView">
+  <div class="shell detail-page">
+    <div id="itemDetailPage"></div>
+    <section class="detail-related reveal">
+      <div class="detail-related-head"><span class="kicker">You may also like</span><h2>More from the kitchen.</h2></div>
+      <div class="detail-related-grid" id="relatedItems"></div>
+    </section>
+  </div>
+</section>
+<section class="view" data-view="orders" id="ordersView">
+<div class="shell orders-page">
+<div class="page-hero reveal">
+<div>
+<span class="kicker">Live order tracker</span>
+<h1>Your booked orders.</h1>
+<p>Open any order to see the serving countdown, table details and edit-lock timer.</p>
+</div>
+<button class="primary-btn" data-route="home" data-scroll-target="menuSection">Create a new order <span>→</span></button>
+</div>
+<div class="orders-toolbar reveal">
+<label class="menu-search order-search">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="m21 21-4.5-4.5m2-5.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"></path></svg>
+<input autocomplete="off" id="orderSearch" placeholder="Search by order, customer or phone" type="search"/>
+</label>
+<div class="status-filter" id="orderStatusFilter">
+<button class="active" data-status-filter="all">All</button>
+<button data-status-filter="pending">Pending</button>
+<button data-status-filter="ready">Ready</button>
+<button data-status-filter="completed">Completed</button>
+</div>
+</div>
+<div class="orders-grid" id="ordersGrid"></div>
+<div class="empty-state orders-empty hidden" id="ordersEmpty">
+<div class="empty-plate"><span>＋</span></div>
+<h3>No orders yet</h3>
+<p>Book a table and add your first meal from the menu.</p>
+<button class="primary-btn" data-route="home" data-scroll-target="menuSection">Explore menu</button>
+</div>
+</div>
+</section>
+<section class="view" data-view="about" id="aboutView">
+<div class="shell about-page">
+<section class="about-hero reveal">
+<div class="about-copy">
+<span class="kicker">Our story</span>
+<h1 id="storyTitle">A restaurant flow built around the guest’s time.</h1>
+<p id="storyText">MenuMaster removes the usual rush between reservations and ordering. Guests select a serving time, choose every dish in advance, and arrive while the kitchen works from one clear schedule.</p>
+<div class="about-stats">
+<div><strong>2 hr</strong><span>Customer edit window</span></div>
+<div><strong>1 hr</strong><span>Ready-to-completed cycle</span></div>
+<div><strong>100%</strong><span>Local data storage</span></div>
+</div>
+</div>
+<div class="about-visual">
+<div class="about-amber-card"></div>
+<img alt="Grand mixed grill platter" src="assets/images/generated/mixed-grill.webp"/>
+<span class="about-note">Freshly prepared<br/>for your time.</span>
+</div>
+</section>
+<section class="about-process reveal">
+<article><span>01</span><h3>Explore</h3><p>Browse the full menu using large food photography, categories and search.</p></article>
+<article><span>02</span><h3>Reserve</h3><p>Choose your table date, service time and guest count before adding food.</p></article>
+<article><span>03</span><h3>Order</h3><p>Build the meal, place it and keep editing for two hours before it locks.</p></article>
+<article><span>04</span><h3>Track</h3><p>Watch status move from pending to ready, then complete one hour later.</p></article>
+</section>
+<section class="contact-card reveal">
+<div>
+<span class="kicker">Visit the restaurant</span>
+<h2 id="contactName">MenuMaster Kitchen</h2>
+<p id="contactAddress">24 Market Street, Downtown</p>
+</div>
+<div class="contact-details">
+<a href="tel:+15550142789" id="contactPhone">+1 (555) 014-2789</a>
+<a href="mailto:hello@menumaster.demo" id="contactEmail">hello@menumaster.demo</a>
+</div>
+<button class="primary-btn" id="aboutBookBtn">Book your table</button>
+</section>
+</div>
+</section>
+</main>
+<div class="draft-dock hidden" id="draftDock">
+<div>
+<span class="draft-dot"></span>
+<div><strong id="draftDockTitle">Your table order</strong><small id="draftDockMeta">0 items</small></div>
+</div>
+<button id="draftDockOpen">Continue order <span>→</span></button>
+</div>
+
+<div id="modalHost"></div>
+<div aria-live="polite" class="toast-stack" id="toastStack"></div>
+<section aria-hidden="true" class="admin-shell" id="adminShell">
+<aside class="admin-sidebar">
+<button class="admin-brand" id="adminHomeBtn"><img alt="MenuMaster" src="assets/images/logo.svg"/></button>
+<div class="admin-label">Workspace</div>
+<nav id="adminTabs">
+<button class="active" data-admin-tab="overview"><span>⌂</span>Overview</button>
+<button data-admin-tab="menu"><span>◫</span>Menu items</button>
+<button data-admin-tab="orders"><span>◷</span>Orders</button>
+<button data-admin-tab="profile"><span>✎</span>Restaurant</button>
+<button data-admin-tab="data"><span>⇄</span>Data &amp; backup</button>
+</nav>
+<div class="admin-side-note"><strong>Local-first</strong><p>Every admin change saves instantly in this browser.</p></div>
+<button class="admin-exit" id="closeAdminBtn">← Back to website</button>
+</aside>
+<div class="admin-main">
+<header class="admin-topbar">
+<div><span id="adminEyebrow">Dashboard</span><h1 id="adminTitle">Overview</h1></div>
+<div class="admin-top-actions"><button class="outline-btn" id="adminViewSiteBtn">View public site</button><div class="admin-avatar">MM</div></div>
+</header>
+<div class="admin-content" id="adminContent"></div>
+</div>
+</section>
+<input accept="application/json" hidden="" id="importDataInput" type="file"/>
+<script src="js/app.js"></script>
+<script>
+(() => {
+  const button = document.getElementById('mobileMenuBtn');
+  const nav = document.getElementById('mainNav');
+  const shell = document.getElementById('siteHeader');
+  if (!button || !nav || !shell) return;
+  button.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    const open = !nav.classList.contains('open');
+    nav.classList.toggle('open', open);
+    shell.classList.toggle('nav-open', open);
+    button.classList.toggle('active', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close side menu' : 'Open side menu');
+    try { localStorage.setItem('menumaster_sidebar_open', String(open)); } catch (error) {}
+  });
+})();
+</script>
+</body>
+</html>
